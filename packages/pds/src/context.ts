@@ -161,6 +161,8 @@ export class AppContext {
         ? nodemailer.createTransport(cfg.email.smtpUrl)
         : nodemailer.createTransport({ jsonTransport: true })
 
+    mailTransport.options.requireTLS = cfg.email.smtpRequireTls
+
     const mailer = new ServerMailer(mailTransport, cfg)
 
     const modMailTransport =

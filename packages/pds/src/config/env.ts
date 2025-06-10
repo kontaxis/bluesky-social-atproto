@@ -88,8 +88,10 @@ export const readEnv = (): ServerEnvironment => {
 
     // email
     emailSmtpUrl: envStr('PDS_EMAIL_SMTP_URL'),
+    emailSmtpRequireTls: envBool('PDS_EMAIL_SMTP_REQUIRE_TLS'),
     emailFromAddress: envStr('PDS_EMAIL_FROM_ADDRESS'),
     moderationEmailSmtpUrl: envStr('PDS_MODERATION_EMAIL_SMTP_URL'),
+    moderationEmailSmtpRequireTls: envStr('PDS_MODERATION_EMAIL_SMTP_REQUIRE_TLS'),
     moderationEmailAddress: envStr('PDS_MODERATION_EMAIL_ADDRESS'),
 
     // subscription
@@ -235,8 +237,10 @@ export type ServerEnvironment = {
 
   // email
   emailSmtpUrl?: string
+  emailSmtpRequireTls?: boolean
   emailFromAddress?: string
   moderationEmailSmtpUrl?: string
+  moderationEmailSmtpRequireTls?: boolean
   moderationEmailAddress?: string
 
   // subscription

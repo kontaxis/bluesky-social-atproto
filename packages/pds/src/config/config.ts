@@ -149,6 +149,7 @@ export const envToCfg = (env: ServerEnvironment): ServerConfig => {
     }
     emailCfg = {
       smtpUrl: env.emailSmtpUrl,
+      smtpRequireTls: (!env.emailSmtpRequireTls || env.emailSmtpRequireTls == false) ? false : true,
       fromAddress: env.emailFromAddress,
     }
   }
@@ -164,6 +165,7 @@ export const envToCfg = (env: ServerEnvironment): ServerConfig => {
     }
     moderationEmailCfg = {
       smtpUrl: env.moderationEmailSmtpUrl,
+      smtpRequireTls: (!env.moderationEmailSmtpRequireTls || env.moderationEmailSmtpRequireTls == false) ? false : true,
       fromAddress: env.moderationEmailAddress,
     }
   }
@@ -473,6 +475,7 @@ export type InvitesConfig =
 
 export type EmailConfig = {
   smtpUrl: string
+  smtpRequireTls: boolean
   fromAddress: string
 }
 
